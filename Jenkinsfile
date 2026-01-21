@@ -26,7 +26,7 @@ pipeline {
         stage('Push Image to Private Registry') {
             steps {
                 script {
-                    docker.withRegistry("https://${REGISTRY}", 'docker-registry-creds') {
+                        docker.withRegistry("https://${REGISTRY}") {
                         docker.image("${REGISTRY}/${IMAGE_NAME}:${IMAGE_TAG}").push()
                         docker.image("${REGISTRY}/${IMAGE_NAME}:${IMAGE_TAG}").push("latest")
                     }
