@@ -4,14 +4,13 @@ const { Pool } = require("pg");
 const app = express();
 app.use(express.json());
 
-// const pool = new Pool({
-//     user: "suadmin",
-//     password: "Invensis@123",
-//     host: "10.80.5.127",
-//     port: 6432,
-//     database: "test",
-// });
-
+const pool = new Pool({
+  user: process.env.DB_USER,
+  password: process.env.DB_PASSWORD,
+  host: process.env.DB_HOST,
+  port: process.env.DB_PORT,
+  database: process.env.DB_NAME,
+});
 pool
     .query(
         `
