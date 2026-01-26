@@ -3,7 +3,7 @@ pipeline {
 
     environment {
         REGISTRY   = "v2deploy.rtwohealthcare.com"
-        IMAGE_NAME = "rtwo-api1"
+        IMAGE_NAME = "rtwo-api"
         IMAGE_TAG  = "${BUILD_NUMBER}"
     }
 
