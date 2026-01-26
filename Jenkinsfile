@@ -2,9 +2,9 @@ pipeline {
     agent any
 
     environment {
-        REGISTRY = "v2deploy.rtwohealthcare.com"
-        IMAGE_NAME = "rtwo-api"
-        IMAGE_TAG = "${BUILD_NUMBER}"
+        REGISTRY   = "v2deploy.rtwohealthcare.com"
+        IMAGE_NAME = "rtwo-api1"
+        IMAGE_TAG  = "${BUILD_NUMBER}"
     }
 
     stages {
@@ -26,7 +26,10 @@ pipeline {
         stage('Push Image to Private Registry') {
             steps {
                 script {
-                        docker.withRegistry("https://${REGISTRY}") {
+                    docker.withRegistry(
+                        "https://${REGISTRY}",
+                        "docker-registry-creds"   // 🔑 REQUIRED
+                    ) {
                         docker.image("${REGISTRY}/${IMAGE_NAME}:${IMAGE_TAG}").push()
                         docker.image("${REGISTRY}/${IMAGE_NAME}:${IMAGE_TAG}").push("latest")
                     }
