@@ -2,7 +2,7 @@ pipeline {
     agent any
 
     environment {
-        REGISTRY   = "v2deploy.rtwohealthcare.com"
+        REGISTRY   = "http://10.80.5.127:7070"
         IMAGE_NAME = "rtwo-api"
         IMAGE_TAG  = "${BUILD_NUMBER}"
     }
